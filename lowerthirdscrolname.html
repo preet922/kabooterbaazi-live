@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Layer 3 - Lower Third</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:transparent;overflow:hidden;font-family:system-ui,sans-serif}
+.lower-third{
+position:absolute;bottom:80px;left:80px;width:650px;
+background:linear-gradient(180deg,#000 0%,#111 100%);
+border-left:5px solid #FFD700;
+box-shadow:0 10px 40px rgba(0,0,0,0.9);
+transform:translateX(-100%);animation:slideIn 0.8s ease-out forwards;
+overflow:hidden;
+}
+@keyframes slideIn{to{transform:translateX(0)}}
+
+.pind-header{
+background:linear-gradient(180deg,#FF8C00,#FF6B00);
+color:#000;font-size:32px;font-weight:900;padding:12px 0;
+text-transform:uppercase;letter-spacing:2px;text-align:center;
+text-shadow:0 1px 2px rgba(255,255,255,0.3);
+box-shadow:0 4px 15px rgba(255,140,0,0.4),inset 0 1px 0 rgba(255,255,255,0.3);
+position:relative;overflow:hidden;
+}
+.pind-header::after{
+content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+animation:headerShine 3s infinite;
+}
+@keyframes headerShine{0%{left:-100%}100%{left:100%}}
+
+.content{padding:25px 40px}
+.date{
+color:#FFD700;font-size:22px;margin-bottom:20px;
+font-weight:700;text-shadow:0 0 15px #FFD700;
+}
+.inam-box{display:flex;gap:30px;justify-content:space-between}
+
+.inam{
+flex:1;text-align:center;
+background:linear-gradient(180deg,#0A1F0A 0%,#1a1a1a 100%);
+border:2px solid #10B981;padding:15px;border-radius:8px;
+box-shadow:0 5px 20px rgba(16,185,129,0.3);
+}
+.inam:nth-child(2){
+background:linear-gradient(180deg,#1F0A0A 0%,#1a1a1a 100%);
+border-color:#EF4444;box-shadow:0 5px 20px rgba(239,68,68,0.3);
+}
+.inam:nth-child(3){
+background:linear-gradient(180deg,#0A0F1F 0%,#1a1a1a 100%);
+border-color:#3B82F6;box-shadow:0 5px 20px rgba(59,130,246,0.3);
+}
+.inam-label{color:#fff;font-size:16px;margin-bottom:8px;font-weight:600}
+.inam span{color:#FFD700;font-weight:900;font-size:28px;text-shadow:0 0 15px #FFD700}
+.glow{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#FFD70020,transparent);background-size:200% 100%;animation:shimmer 3s infinite;pointer-events:none}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* NEW: Scrolling Ticker Patti - ਹੇਠਾਂ */
+.ticker{
+background:linear-gradient(90deg,#111 0%,#000 100%);
+border-top:2px solid #FFD700;
+height:40px;overflow:hidden;position:relative;
+box-shadow:0 -5px 20px rgba(0,0,0,0.6);
+}
+.ticker-content{
+display:flex;white-space:nowrap;
+animation:scroll 25s linear infinite;
+padding:10px 0;
+}
+@keyframes scroll{
+0%{transform:translateX(100%)}
+100%{transform:translateX(-100%)}
+}
+.ticker-item{
+color:#FFD700;font-size:18px;font-weight:700;
+padding:0 50px;display:inline-flex;align-items:center;gap:15px;
+text-shadow:0 0 10px #FFD700;
+}
+.ticker-item::before{
+content:'🕊️';font-size:20px;
+animation:fly 1s infinite alternate;
+}
+@keyframes fly{0%{transform:translateY(0)}100%{transform:translateY(-5px)}}
+.ticker:hover .ticker-content{animation-play-state:paused}
+</style>
+</head>
+<body>
+<div class="lower-third" id="lt">
+<div class="glow"></div>
+<div class="pind-header" id="pind">ਲੁਧਿਆਣਾ</div>
+<div class="content">
+<div class="date" id="date">27 ਮਈ 2026</div>
+<div class="inam-box">
+<div class="inam">
+<div class="inam-label">ਪਹਿਲਾ ਇਨਾਮ</div>
+<span id="inam1">51,000</span>
+</div>
+<div class="inam">
+<div class="inam-label">ਦੂਜਾ ਇਨਾਮ</div>
+<span id="inam2">21,000</span>
+</div>
+<div class="inam">
+<div class="inam-label">ਤੀਜਾ ਇਨਾਮ</div>
+<span id="inam3">11,000</span>
+</div>
+</div>
+</div>
+
+<!-- NEW: Scrolling Patti -->
+<div class="ticker">
+<div class="ticker-content" id="tickerContent">
+<div class="ticker-item">LIVE KABOOTERBAAZI CHAMPIONSHIP 2026</div>
+<div class="ticker-item">ਅੱਜ ਦੇ ਮੁਕਾਬਲੇ ਚ 200+ ਕਬੂਤਰ ਹਿੱਸਾ ਲੈ ਰਹੇ ਨੇ</div>
+<div class="ticker-item">SPONSORED BY PUNJAB CLUB</div>
+<div class="ticker-item">ਪਹਿਲਾ ਇਨਾਮ 51,000 | ਦੂਜਾ 21,000 | ਤੀਜਾ 11,000</div>
+<div class="ticker-item">SUBSCRIBE ਕਰੋ ਹੋਰ Updates ਲਈ</div>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+const firebaseConfig = {
+   apiKey: "AIzaSyBHs8tlw1POtkfyYb1HZ-dyI2hjpO1jVno",
+  authDomain: "kabootarbaazi-live.firebaseapp.com",
+  databaseURL: "https://kabootarbaazi-live-default-rtdb.firebaseio.com",
+  projectId: "kabootarbaazi-live",
+  storageBucket: "kabootarbaazi-live.firebasestorage.app",
+  messagingSenderId: "895808326131",
+  appId: "1:895808326131:web:29fab0f496d1019e4eaa86"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const params = new URLSearchParams(window.location.search);
+if(params.get('pind')) updateUI(params);
+
+const ltRef = ref(db, 'kabooterbaazi/layer3');
+onValue(ltRef, (snapshot) => {
+  const data = snapshot.val();
+  if(data) updateUI(new URLSearchParams(data));
+});
+
+function updateUI(p){
+  document.getElementById('pind').innerText = p.get('pind') || 'ਲੁਧਿਆਣਾ';
+  document.getElementById('date').innerText = p.get('date') || '27 ਮਈ 2026';
+  document.getElementById('inam1').innerText = p.get('inam1') || '51,000';
+  document.getElementById('inam2').innerText = p.get('inam2') || '21,000';
+  document.getElementById('inam3').innerText = p.get('inam3') || '11,000';
+ 
+// Ticker Text Firebase ਤੋਂ
+  if(p.get('ticker')){
+    const tickerText = p.get('ticker').split('|');
+    document.getElementById('tickerContent').innerHTML = tickerText.map(text=>
+      `<div class="ticker-item">${text.trim()}</div>`
+    ).join('');
+  }
+ 
+  if(p.get('show') == '0'){
+    document.getElementById('lt').style.display = 'none';
+  } else {
+    document.getElementById('lt').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>

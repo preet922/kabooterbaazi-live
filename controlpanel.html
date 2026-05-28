@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabooterbaazi Master Control</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 100%);
+font-family:system-ui,sans-serif;padding:20px;min-height:100vh;
+}
+.container{max-width:1600px;margin:0 auto}
+h1{
+color:#FFD700;text-align:center;font-size:36px;margin-bottom:30px;
+text-shadow:0 0 30px #FFD700;letter-spacing:3px;font-weight:900;
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px}
+.panel{
+background:linear-gradient(180deg,#1a1a1a 0%,#0a0a0a 100%);
+border:3px solid #FFD700;border-radius:15px;padding:25px;
+box-shadow:0 10px 40px rgba(255,215,0,0.3);
+}
+.panel-title{
+color:#000;font-size:18px;font-weight:900;margin:-25px -25px 20px -25px;
+padding:12px 0;text-align:center;text-transform:uppercase;
+background:linear-gradient(180deg,#FF8C00,#FF6B00);
+box-shadow:0 4px 15px rgba(255,140,0,0.5);
+}
+.panel-title.green{background:linear-gradient(180deg,#10B981,#059669);color:#fff}
+.panel-title.blue{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff}
+label{
+display:block;color:#FFD700;font-size:13px;font-weight:700;
+margin-bottom:6px;margin-top:12px;text-transform:uppercase;
+}
+input,select,textarea{
+width:100%;padding:10px;background:#0a0a0a;border:2px solid #333;
+border-radius:6px;color:#fff;font-size:15px;
+}
+input:focus,select:focus,textarea:focus{
+outline:none;border-color:#FFD700;box-shadow:0 0 15px rgba(255,215,0,0.4);
+}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btn{
+width:100%;padding:12px;background:linear-gradient(90deg,#FFD700,#FFC700);
+border:none;border-radius:8px;color:#000;font-size:16px;font-weight:900;
+cursor:pointer;margin-top:15px;text-transform:uppercase;
+transition:all 0.3s;box-shadow:0 5px 20px rgba(255,215,0,0.4);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,0.6)}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.btn-hide{background:linear-gradient(90deg,#EF4444,#DC2626);color:#fff}
+.btn-green{background:linear-gradient(90deg,#10B981,#059669);color:#fff}
+.btn-blue{background:linear-gradient(90deg,#3B82F6,#2563EB);color:#fff}
+.btn-move{background:linear-gradient(90deg,#8B5CF6,#7C3AED);color:#fff}
+.status{
+position:fixed;top:20px;right:20px;background:#10B981;color:#fff;
+padding:15px 30px;border-radius:8px;font-weight:900;
+box-shadow:0 5px 20px rgba(16,185,129,0.5);
+transform:translateX(400px);transition:all 0.3s;z-index:9999;
+}
+.status.show{transform:translateX(0)}
+.status.error{background:#EF4444}
+textarea{resize:vertical;min-height:70px;font-family:monospace}
+
+/* Move Section */
+.move-section{
+background:#0a0a0a;border:2px solid #8B5CF6;border-radius:10px;
+padding:15px;margin-top:15px;
+}
+.move-title{
+color:#8B5CF6;font-size:16px;font-weight:900;margin-bottom:10px;
+text-align:center;text-transform:uppercase;
+}
+.move-controls{display:grid;grid-template-columns:2fr 1fr 2fr;gap:10px;align-items:end}
+.number-list{
+max-height:120px;overflow-y:auto;background:#111;
+border:1px solid #333;border-radius:6px;padding:8px;min-height:50px;
+}
+.number-item{
+.number-item{
+display:inline-block;background:#222;border:1px solid #444;
+color:#fff;padding:6px 10px;margin:3px;border-radius:4px;
+font-size:14px;font-weight:700;cursor:pointer;
+transition:all 0.2s;
+}
+.number-item:hover{background:#333;transform:scale(1.1)}
+.number-item.selected{background:#8B5CF6;border-color:#8B5CF6;box-shadow:0 0 10px #8B5CF6}
+.empty-msg{color:#666;text-align:center;padding:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="status" id="status">✅ Update ਹੋ ਗਿਆ!</div>
+
+<div class="container">
+<h1>🕊️ KABOOTERBAAZI MASTER CONTROL</h1>
+
+<div class="grid">
+<!-- Layer 1 - Upper Third -->
+<div class="panel">
+<div class="panel-title">📊 Layer 1 - Upper Third</div>
+<div class="row">
+<div><label>ਉੱਡ ਰਹੇ</label><input type="number" id="udd" value="0"></div>
+<div><label>ਕਟੇ ਗਏ</label><input type="number" id="cut" value="0"></div>
+<div><label>ਟਾਈਮ</label><input type="number" id="time" value="0"></div>
+</div>
+<label>Weather</label><input type="text" id="weather" value="32°C ਸਾਫ">
+<label><input type="checkbox" id="cutUpdate"> ਕਟੇ Effect ਚਲਾਓ</label>
+<button class="btn" onclick="updateLayer1()">🔄 Update Layer 1</button>
+<button class="btn btn-hide" onclick="toggleLayer1()">👁️ Hide/Show</button>
+</div>
+
+<!-- Sidebar -->
+<div class="panel">
+<div class="panel-title green">📋 Sidebar - 3 Colors</div>
+<label>Club Name</label><input type="text" id="club" value="PUNJAB CLUB">
+<label>ਉੱਡ ਰਹੇ (1,2,3)</label><input type="text" id="flying" placeholder="1,2,3,4,5">
+<label>ਕਟੇ ਗਏ (1,2,3)</label><input type="text" id="cutList" placeholder="6,7,8">
+<label>ਟਾਈਮ ਵਾਲੇ (1,2,3)</label><input type="text" id="timerList" placeholder="9,10">
+<label>Timer</label><input type="text" id="timerVal" value="00:00:00">
+<button class="btn btn-green" onclick="updateSidebar()">🔄 Update Sidebar</button>
+<button class="btn btn-hide" onclick="toggleSidebar()">👁️ Hide/Show</button>
+</div>
+
+<!-- Lower Third Ticker -->
+<div class="panel">
+<div class="panel-title blue">📢 Lower Third - Ticker</div>
+<label>ਪਿੰਡ</label><input type="text" id="pind" value="ਲੁਧਿਆਣਾ">
+<label>Date</label><input type="text" id="date" value="27 ਮਈ 2026">
+<div class="row">
+<div><label>ਇਨਾਮ 1</label><input type="text" id="inam1" value="51,000"></div>
+<div><label>ਇਨਾਮ 2</label><input type="text" id="inam2" value="21,000"></div>
+<div><label>ਇਨਾਮ 3</label><input type="text" id="inam3" value="11,000"></div>
+</div>
+<label>Extra Ticker Text</label>
+<textarea id="tickerExtra" placeholder="Additional text | ਨਾਲ ਵੱਖ ਕਰੋ">KABOOTERBAAZI CHAMPIONSHIP 2026|SUBSCRIBE ਕਰੋ</textarea>
+<button class="btn btn-blue" onclick="updateTicker()">🔄 Update Ticker</button>
+<button class="btn btn-hide" onclick="toggleTicker()">👁️ Hide/Show</button>
+</div>
+</div>
+
+<!-- FIXED: Move Numbers Section -->
+<div class="panel" style="grid-column:1/-1;border-color:#8B5CF6">
+<div class="panel-title" style="background:linear-gradient(180deg,#8B5CF6,#7C3AED);color:#fff">
+⚡ MOVE NUMBERS - ਕਿਸੇ ਵੀ BOX ਚ ਭੇਜੋ
+</div>
+
+<div class="move-section">
+<div class="move-title">Number Select ਕਰੋ ਤੇ Move ਕਰੋ</div>
+<div class="move-controls">
+<div>
+<label>FROM BOX</label>
+<select id="fromBox" onchange="loadNumbers()">
+<option value="flying">🕊️ ਉੱਡ ਰਹੇ</option>
+<option value="cut">❌ ਕਟੇ ਗਏ</option>
+<option value="timer">⏱️ ਟਾਈਮ ਵਾਲੇ</option>
+</select>
+<div class="number-list" id="numberList">
+<div class="empty-msg">Loading...</div>
+</div>
+</div>
+
+<div style="text-align:center">
+<label>&nbsp;</label>
+<button class="btn btn-move" onclick="moveNumber()" style="margin:0" id="moveBtn" disabled>
+MOVE ➡️
+</button>
+</div>
+
+<div>
+<label>TO BOX</label>
+<select id="toBox">
+<option value="flying">🕊️ ਉੱਡ ਰਹੇ</option>
+<option value="cut">❌ ਕਟੇ ਗਏ</option>
+<option value="timer">⏱️ ਟਾਈਮ ਵਾਲੇ</option>
+</select>
+</div>
+</div>
+<div style="text-align:center;margin-top:15px;color:#8B5CF6;font-size:14px;font-weight:700">
+Selected: <span id="selectedNum">None</span>
+</div>
+</div>
+
+<!-- Quick Add -->
+<div class="move-section" style="margin-top:15px">
+<div class="move-title">Quick Add New Number</div>
+<div class="row">
+<div>
+<input type="number" id="newNum" placeholder="Number ਦਿਓ" style="margin:0">
+</div>
+<div>
+<select id="addToBox" style="margin:0">
+<option value="flying">🕊️ ਉੱਡ ਰਹੇ</option>
+<option value="cut">❌ ਕਟੇ ਗਏ</option>
+<option value="timer">⏱️ ਟਾਈਮ ਵਾਲੇ</option>
+</select>
+</div>
+<div>
+<button class="btn btn-green" onclick="addNumber()" style="margin:0">➕ ADD</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Master Controls -->
+<div class="panel" style="grid-column:1/-1">
+<div class="panel-title">⚡ MASTER CONTROLS</div>
+<div class="row">
+<button class="btn btn-green" onclick="updateAll()">🚀 ਸਭ Update ਕਰੋ</button>
+<button class="btn" onclick="refreshData()">🔄 Refresh Data</button>
+<button class="btn btn-hide" onclick="hideAll()">❌ ਸਭ Hide ਕਰੋ</button>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getDatabase, ref, set, get, onValue } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBHs8tlw1POtkfyYb1HZ-dyI2hjpO1jVno",
+  authDomain: "kabootarbaazi-live.firebaseapp.com",
+  databaseURL: "https://kabootarbaazi-live-default-rtdb.firebaseio.com",
+  projectId: "kabootarbaazi-live",
+  storageBucket: "kabootarbaazi-live.firebasestorage.app",
+  messagingSenderId: "895808326131",
+  appId: "1:895808326131:web:29fab0f496d1019e4eaa86"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+let currentData = {flying:[], cut:[], timer:[]};
+let selectedNumber = null;
+
+function showStatus(msg,isError=false){
+  const s = document.getElementById('status');
+  s.innerText = msg;
+  s.className = isError? 'status error show' : 'status show';
+  setTimeout(()=>s.classList.remove('show'),2500);
+}
+
+// FIXED: Load Numbers with Firebase Sync
+window.loadNumbers = function(){
+  const fromBox = document.getElementById('fromBox').value;
+  const numbers = currentData[fromBox] || [];
+
+const listEl = document.getElementById('numberList');
+
+  if(numbers.length === 0){
+    listEl.innerHTML = '<div class="empty-msg">ਕੋਈ Number ਨਹੀਂ</div>';
+    document.getElementById('moveBtn').disabled = true;
+  } else {
+    listEl.innerHTML = numbers.map(n=>
+      `<div class="number-item" onclick="selectNumber('${n}')">${n}</div>`
+    ).join('');
+    document.getElementById('moveBtn').disabled = false;
+  }
+
+  selectedNumber = null;
+  document.getElementById('selectedNum').innerText = 'None';
+}
+
+window.selectNumber = function(num){
+  selectedNumber = num;
+  document.getElementById('selectedNum').innerText = num;
+  document.querySelectorAll('.number-item').forEach(el=>{
+    el.classList.toggle('selected', el.innerText === num);
+  });
+}
+
+// FIXED: Move Number with Proper Firebase Update
+window.moveNumber = async function(){
+  if(!selectedNumber){
+    showStatus('⚠️ ਪਹਿਲਾਂ Number Select ਕਰੋ!', true);
+    return;
+  }
+
+  const fromBox = document.getElementById('fromBox').value;
+  const toBox = document.getElementById('toBox').value;
+
+  if(fromBox === toBox){
+    showStatus('⚠️ Same Box ਚ Move ਨਹੀਂ ਹੋ ਸਕਦਾ!', true);
+    return;
+  }
+
+  // Remove from source
+  currentData[fromBox] = currentData[fromBox].filter(n => n!== selectedNumber);
+
+  // Add to destination
+  if(!currentData[toBox].includes(selectedNumber)){
+    currentData[toBox].push(selectedNumber);
+  }
+
+// Update Firebase - ਸਭ Fields
+  const updateData = {
+    club: document.getElementById('club').value,
+    flying: currentData.flying.join(','),
+    cut: currentData.cut.join(','),
+    timer: currentData.timer.join(','),
+    timerVal: document.getElementById('timerVal').value,
+    show: '1'
+  };
+
+  await set(ref(db, 'kabooterbaazi/sidebar'), updateData);
+
+  // Update Input Fields
+  document.getElementById('flying').value = currentData.flying.join(',');
+  document.getElementById('cutList').value = currentData.cut.join(',');
+  document.getElementById('timerList').value = currentData.timer.join(',');
+
+  showStatus(`✅ ${selectedNumber} Move ਹੋ ਗਿਆ!`);
+  loadNumbers();
+}
+
+// Add New Number
+window.addNumber = async function(){
+  const num = document.getElementById('newNum').value.trim();
+  const box = document.getElementById('addToBox').value;
+
+  if(!num){
+    showStatus('⚠️ Number ਦਿਓ!', true);
+    return;
+  }
+
+  if(!currentData[box].includes(num)){
+    currentData[box].push(num);
+
+    const updateData = {
+      club: document.getElementById('club').value,
+      flying: currentData.flying.join(','),
+      cut: currentData.cut.join(','),
+      timer: currentData.timer.join(','),
+      timerVal: document.getElementById('timerVal').value,
+      show: '1'
+    };
+
+await set(ref(db, 'kabooterbaazi/sidebar'), updateData);
+
+    document.getElementById(box === 'flying'? 'flying' : box === 'cut'? 'cutList' : 'timerList').value = currentData[box].join(',');
+    document.getElementById('newNum').value = '';
+
+    showStatus(`✅ ${num} Add ਹੋ ਗਿਆ!`);
+    loadNumbers();
+  } else {
+    showStatus('⚠️ ਇਹ Number ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਆ!', true);
+  }
+}
+
+// Layer 1 Functions
+window.updateLayer1 = function(){
+  const data = {
+    udd: document.getElementById('udd').value || '0',
+    cut: document.getElementById('cut').value || '0',
+    time: document.getElementById('time').value || '0',
+    weather: document.getElementById('weather').value,
+    cutUpdate: document.getElementById('cutUpdate').checked? '1' : '0',
+    show: '1'
+  };
+  set(ref(db, 'kabooterbaazi/layer1'), data);
+  showStatus('✅ Layer 1 Update ਹੋ ਗਿਆ!');
+}
+
+window.toggleLayer1 = async function(){
+  const snap = await get(ref(db, 'kabooterbaazi/layer1/show'));
+  const current = snap.val();
+  set(ref(db, 'kabooterbaazi/layer1/show'), current == '1'? '0' : '1');
+  showStatus(current == '1'? '❌ Layer 1 Hide' : '👁️ Layer 1 Show');
+}
+
+// Sidebar Functions
+window.updateSidebar = function(){
+  const data = {
+    club: document.getElementById('club').value,
+    flying: document.getElementById('flying').value,
+    cut: document.getElementById('cutList').value,
+    timer: document.getElementById('timerList').value,
+    timerVal: document.getElementById('timerVal').value,
+    show: '1'
+  };
+  currentData.flying = data.flying.split(',').filter(n=>n);
+  currentData.cut = data.cut.split(',').filter(n=>n);
+  currentData.timer = data.timer.split(',').filter(n=>n);
+  set(ref(db, 'kabooterbaazi/sidebar'), data);
+  showStatus('✅ Sidebar Update ਹੋ ਗਿਆ!');
+  loadNumbers();
+}
+
+window.toggleSidebar = async function(){
+  const snap = await get(ref(db, 'kabooterbaazi/sidebar/show'));
+  const current = snap.val();
+  set(ref(db, 'kabooterbaazi/sidebar/show'), current == '1'? '0' : '1');
+  showStatus(current == '1'? '❌ Sidebar Hide' : '👁️ Sidebar Show');
+}
+
+// Ticker Functions
+window.updateTicker = function(){
+  const data = {
+    pind: document.getElementById('pind').value,
+    date: document.getElementById('date').value,
+    inam1: document.getElementById('inam1').value,
+    inam2: document.getElementById('inam2').value,
+    inam3: document.getElementById('inam3').value,
+    tickerExtra: document.getElementById('tickerExtra').value,
+    show: '1'
+  };
+  set(ref(db, 'kabooterbaazi/layer3'), data);
+  showStatus('✅ Ticker Update ਹੋ ਗਿਆ!');
+}
+
+window.toggleTicker = async function(){
+  const snap = await get(ref(db, 'kabooterbaazi/layer3/show'));
+  const current = snap.val();
+  set(ref(db, 'kabooterbaazi/layer3/show'), current == '1'? '0' : '1');
+  showStatus(current == '1'? '❌ Ticker Hide' : '👁️ Ticker Show');
+}
+
+// Master Functions
+window.updateAll = function(){
+  updateLayer1();
+  updateSidebar();
+  updateTicker();
+  showStatus('🚀 ਸਭ Layers Update ਹੋ ਗਏ!');
+}
+
+window.hideAll = function(){
+  set(ref(db, 'kabooterbaazi/layer1/show'), '0');
+  set(ref(db, 'kabooterbaazi/sidebar/show'), '0');
+  set(ref(db, 'kabooterbaazi/layer3/show'), '0');
+  showStatus('❌ ਸਭ Hide ਹੋ ਗਏ!');
+}
+
+window.refreshData = async function(){
+  showStatus('🔄 Refreshing...');
+  await loadInitialData();
+  showStatus('✅ Data Refresh ਹੋ ਗਿਆ!');
+}
+
+// FIXED: Load Initial Data with Real-time Listener
+async function loadInitialData(){
+  // Real-time listener for sidebar data
+  onValue(ref(db, 'kabooterbaazi/sidebar'), (snapshot) => {
+    if(snapshot.exists()){
+      const d = snapshot.val();
+      currentData.flying = (d.flying || '').split(',').filter(n=>n);
+      currentData.cut = (d.cut || '').split(',').filter(n=>n);
+      currentData.timer = (d.timer || '').split(',').filter(n=>n);
+
+      document.getElementById('club').value = d.club || 'PUNJAB CLUB';
+      document.getElementById('flying').value = d.flying || '';
+      document.getElementById('cutList').value = d.cut || '';
+      document.getElementById('timerList').value = d.timer || '';
+      document.getElementById('timerVal').value = d.timerVal || '00:00:00';
+
+      loadNumbers(); // Refresh move list
+    }
+  });
+
+const l1 = await get(ref(db, 'kabooterbaazi/layer1'));
+  if(l1.exists()){
+    const d = l1.val();
+    document.getElementById('udd').value = d.udd || '0';
+    document.getElementById('cut').value = d.cut || '0';
+    document.getElementById('time').value = d.time || '0';
+    document.getElementById('weather').value = d.weather || '32°C ਸਾਫ';
+  }
+
+  const l3 = await get(ref(db, 'kabooterbaazi/layer3'));
+  if(l3.exists()){
+    const d = l3.val();
+    document.getElementById('pind').value = d.pind || 'ਲੁਧਿਆਣਾ';
+    document.getElementById('date').value = d.date || '27 ਮਈ 2026';
+    document.getElementById('inam1').value = d.inam1 || '51,000';
+    document.getElementById('inam2').value = d.inam2 || '21,000';
+    document.getElementById('inam3').value = d.inam3 || '11,000';
+    document.getElementById('tickerExtra').value = d.tickerExtra || '';
+  }
+}
+
+// Load on start
+window.onload = loadInitialData;
+</script>
+</body>
+</html>

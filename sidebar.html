@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Sidebar - Kabooterbaazi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:transparent;overflow:hidden;font-family:system-ui,sans-serif}
+.sidebar{
+position:absolute;top:30px;right:0;width:420px;height:1020px;
+background:linear-gradient(180deg,#000 0%,#111 100%);
+border-left:5px solid #FFD700;
+padding:30px;box-shadow:-15px 0 40px rgba(0,0,0,0.9);
+transform:translateX(450px);animation:slideIn 0.8s ease-out forwards;
+}
+@keyframes slideIn{to{transform:translateX(0)}}
+.club-name{
+color:#FFD700;font-size:32px;font-weight:900;text-align:center;
+margin-bottom:25px;text-transform:uppercase;letter-spacing:3px;
+text-shadow:0 0 20px #FFD700,0 0 40px #FFD700;
+animation:clubGlow 2s infinite alternate;
+}
+@keyframes clubGlow{
+from{text-shadow:0 0 20px #FFD700,0 0 40px #FFD700}
+to{text-shadow:0 0 30px #FFD700,0 0 60px #FFD700,0 0 80px #FFD700}
+}
+
+.section{
+margin-bottom:25px;padding:0;border-radius:0;
+min-height:280px;overflow:hidden;
+}
+
+/* ਉੱਡ ਰਹੇ - Dark Green Box */
+.section:nth-child(3){
+background:linear-gradient(180deg,#0A1F0A 0%,#1a1a1a 100%);
+border:2px solid #10B981;
+box-shadow:0 5px 20px rgba(16,185,129,0.3);
+}
+
+/* ਕਟੇ ਗਏ - Dark Red Box */
+.section:nth-child(4){
+background:linear-gradient(180deg,#1F0A0A 0%,#1a1a1a 100%);
+border:2px solid #EF4444;
+box-shadow:0 5px 20px rgba(239,68,68,0.3);
+}
+
+/* ਟਾਈਮ ਵਾਲੇ - Dark Blue Box */
+.section:nth-child(5){
+background:linear-gradient(180deg,#0A0F1F 0%,#1a1a1a 100%);
+border:2px solid #3B82F6;
+box-shadow:0 5px 20px rgba(59,130,246,0.3);
+}
+
+/* Image Style Header - Orange/Gray */
+.section-title{
+display:block;width:100%;color:#000;font-size:20px;font-weight:900;
+padding:10px 0;margin:0;text-transform:uppercase;text-align:center;
+letter-spacing:1px;position:relative;overflow:hidden;border-radius:0;
+box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+.section:nth-child(3) .section-title{
+background:linear-gradient(180deg,#FF8C00,#FF6B00);
+text-shadow:0 1px 2px rgba(255,255,255,0.3);
+animation:orangeGlow 2s infinite alternate;
+}
+.section:nth-child(4) .section-title{
+background:linear-gradient(180deg,#FF8C00,#FF6B00);
+text-shadow:0 1px 2px rgba(255,255,255,0.3);
+animation:orangeGlow 2s infinite alternate;
+}
+.section:nth-child(5) .section-title{
+background:linear-gradient(180deg,#C0C0C0,#A8A8A8);
+text-shadow:0 1px 2px rgba(255,255,255,0.5);
+animation:grayGlow 2s infinite alternate;
+}
+@keyframes orangeGlow{
+from{box-shadow:0 4px 15px rgba(255,140,0,0.4),inset 0 1px 0 rgba(255,255,255,0.3)}
+to{box-shadow:0 6px 25px rgba(255,140,0,0.7),inset 0 1px 0 rgba(255,255,255,0.5)}
+}
+@keyframes grayGlow{
+from{box-shadow:0 4px 15px rgba(192,192,192,0.4),inset 0 1px 0 rgba(255,255,255,0.4)}
+to{box-shadow:0 6px 25px rgba(192,192,192,0.6),inset 0 1px 0 rgba(255,255,255,0.6)}
+}
+.section-title::after{
+content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+animation:headerShine 3s infinite;
+}
+@keyframes headerShine{
+0%{left:-100%}
+100%{left:100%}
+}
+
+.kabooter-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:15px 15px 20px 15px}
+.kabooter-num{
+background:#222;border:2px solid #444;color:#fff;
+padding:12px 5px;text-align:center;border-radius:5px;
+font-size:18px;font-weight:700;transition:all 0.3s;
+box-shadow:0 3px 10px rgba(0,0,0,0.5);
+}
+.kabooter-num:hover{transform:scale(1.1)}
+.kabooter-num.flying{background:#10B98120;border-color:#10B981;color:#10B981;box-shadow:0 0 15px rgba(16,185,129,0.3)}
+.kabooter-num.cut{background:#EF444420;border-color:#EF4444;color:#EF4444;box-shadow:0 0 15px rgba(239,68,68,0.3)}
+.kabooter-num.timer{background:#3B82F620;border-color:#3B82F6;color:#3B82F6;animation:timerPulse 2s infinite}
+@keyframes timerPulse{0%,100%{opacity:1;box-shadow:0 0 15px rgba(59,130,246,0.3)}50%{opacity:0.7;box-shadow:0 0 25px rgba(59,130,246,0.5)}}
+.timer-box{background:#3B82F610;border:2px solid #3B82F6;padding:15px;border-radius:10px;margin:10px 15px 15px 15px}
+.timer-text{color:#3B82F6;font-size:14px;margin-bottom:5px;font-weight:600}
+.timer-value{color:#fff;font-size:28px;font-weight:900;font-family:monospace;text-shadow:0 0 10px #3B82F6}
+.glow{position:absolute;inset:0;background:linear-gradient(180deg,#FFD70015,transparent);pointer-events:none}
+.scroll-list{max-height:380px;overflow-y:auto}
+.scroll-list::-webkit-scrollbar{width:8px}
+.scroll-list::-webkit-scrollbar-track{background:#111;border-radius:4px}
+.scroll-list::-webkit-scrollbar-thumb{background:#FFD700;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+<div class="glow"></div>
+<div class="club-name" id="club">PUNJAB CLUB</div>
+
+<div class="section">
+<div class="section-title">🕊️ ਉੱਡ ਰਹੇ</div>
+<div class="kabooter-grid scroll-list" id="flyingList"></div>
+</div>
+
+<div class="section">
+<div class="section-title">❌ ਕਟੇ ਗਏ</div>
+<div class="kabooter-grid scroll-list" id="cutList"></div>
+</div>
+
+<div class="section">
+<div class="section-title">⏱️ ਟਾਈਮ ਵਾਲੇ</div>
+<div class="kabooter-grid scroll-list" id="timerList"></div>
+<div class="timer-box">
+<div class="timer-text">ਟਾਈਮ ਚੱਲ ਰਿਹਾ:</div>
+<div class="timer-value" id="timerVal">00:00:00</div>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+const firebaseConfig = {
+   apiKey: "AIzaSyBHs8tlw1POtkfyYb1HZ-dyI2hjpO1jVno",
+  authDomain: "kabootarbaazi-live.firebaseapp.com",
+  databaseURL: "https://kabootarbaazi-live-default-rtdb.firebaseio.com",
+  projectId: "kabootarbaazi-live",
+  storageBucket: "kabootarbaazi-live.firebasestorage.app",
+  messagingSenderId: "895808326131",
+  appId: "1:895808326131:web:29fab0f496d1019e4eaa86"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const params = new URLSearchParams(window.location.search);
+if(params.get('flying')) updateUI(params);
+
+const sideRef = ref(db, 'kabooterbaazi/sidebar');
+onValue(sideRef, (snapshot) => {
+  const data = snapshot.val();
+  if(data) updateUI(new URLSearchParams(data));
+});
+
+function updateUI(p){
+  document.getElementById('club').innerText = p.get('club') || 'PUNJAB CLUB';
+ 
+  let flying = (p.get('flying') || '').split(',').filter(n=>n);
+  document.getElementById('flyingList').innerHTML = flying.map(n=>
+    `<div class="kabooter-num flying">${n}</div>`
+  ).join('');
+ 
+  let cut = (p.get('cut') || '').split(',').filter(n=>n);
+  document.getElementById('cutList').innerHTML = cut.map(n=>
+    `<div class="kabooter-num cut">${n}</div>`
+  ).join('');
+
+let timer = (p.get('timer') || '').split(',').filter(n=>n);
+  document.getElementById('timerList').innerHTML = timer.map(n=>
+    `<div class="kabooter-num timer">${n}</div>`
+  ).join('');
+ 
+  document.getElementById('timerVal').innerText = p.get('timerVal') || '00:00:00';
+ 
+  if(p.get('show') == '0'){
+    document.getElementById('sidebar').style.display = 'none';
+  } else {
+    document.getElementById('sidebar').style.display = 'block';
+  }
+}
+
+let seconds = 0;
+setInterval(()=>{
+  if(document.getElementById('timerList').children.length > 0){
+    seconds++;
+    let h = Math.floor(seconds/3600).toString().padStart(2,'0');
+    let m = Math.floor((seconds%3600)/60).toString().padStart(2,'0');
+    let s = (seconds%60).toString().padStart(2,'0');
+    document.getElementById('timerVal').innerText = `${h}:${m}:${s}`;
+  }
+},1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Layer 3 - Lower Third Ticker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:transparent;overflow:hidden;font-family:system-ui,sans-serif}
+
+/* Ticker Bar - Bottom Full Width */
+.ticker-bar{
+position:absolute;bottom:60px;left:0;width:1920px;height:80px;
+background:linear-gradient(180deg,#000 0%,#111 100%);
+border-top:5px solid #FFD700;
+border-bottom:5px solid #FFD700;
+box-shadow:0 -10px 40px rgba(0,0,0,0.9),0 10px 40px rgba(0,0,0,0.9);
+transform:translateY(100%);animation:slideUp 0.8s ease-out forwards;
+overflow:hidden;
+}
+@keyframes slideUp{to{transform:translateY(0)}}
+
+/* LIVE Badge - Left Side */
+.live-badge{
+position:absolute;left:0;top:0;height:100%;width:180px;
+background:linear-gradient(90deg,#EF4444,#DC2626);
+display:flex;align-items:center;justify-content:center;gap:12px;
+box-shadow:5px 0 20px rgba(239,68,68,0.5);
+z-index:10;
+}
+.live-dot{
+width:14px;height:14px;background:#fff;border-radius:50%;
+box-shadow:0 0 15px #fff;animation:pulse 1.5s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.live-text{
+color:#fff;font-size:26px;font-weight:900;
+letter-spacing:2px;text-shadow:0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Scrolling Content */
+.ticker-wrap{
+position:absolute;left:180px;top:0;height:100%;width:calc(100% - 180px);
+overflow:hidden;
+}
+.ticker-content{
+display:flex;white-space:nowrap;height:100%;align-items:center;
+animation:scroll 30s linear infinite;
+}
+@keyframes scroll{
+0%{transform:translateX(100%)}
+100%{transform:translateX(-100%)}
+}
+
+/* Ticker Items - Theme Match */
+.ticker-item{
+display:inline-flex;align-items:center;gap:20px;
+padding:0 60px;font-size:24px;font-weight:800;
+text-shadow:0 0 15px currentColor;
+}
+
+/* ਪਿੰਡ - Gold */
+.ticker-item.pind{
+color:#FFD700;
+}
+.ticker-item.pind::before{
+content:'📍';font-size:28px;animation:bounce 1s infinite alternate;
+}
+
+/* Date - Gold */
+.ticker-item.date{
+color:#FFD700;
+}
+.ticker-item.date::before{
+content:'📅';font-size:28px;
+}
+
+/* ਇਨਾਮ 1 - Green */
+.ticker-item.inam1{
+color:#10B981;text-shadow:0 0 15px #10B981;
+}
+.ticker-item.inam1::before{
+content:'🥇';font-size:28px;animation:spin 3s linear infinite;
+}
+
+/* ਇਨਾਮ 2 - Orange */
+.ticker-item.inam2{
+color:#FF8C00;text-shadow:0 0 15px #FF8C00;
+}
+.ticker-item.inam2::before{
+content:'🥈';font-size:28px;
+}
+
+/* ਇਨਾਮ 3 - Blue */
+.ticker-item.inam3{
+color:#3B82F6;text-shadow:0 0 15px #3B82F6;
+}
+.ticker-item.inam3::before{
+content:'🥉';font-size:28px;
+}
+
+@keyframes bounce{0%{transform:translateY(0)}100%{transform:translateY(-8px)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Divider */
+.ticker-divider{
+display:inline-block;width:3px;height:40px;
+background:linear-gradient(180deg,transparent,#FFD700,transparent);
+margin:0 30px;
+}
+
+/* Glow Effect */
+.glow{
+position:absolute;inset:0;
+background:linear-gradient(90deg,transparent,#FFD70010,transparent);
+background-size:200% 100%;animation:shimmer 3s infinite;
+pointer-events:none;
+}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+.ticker-bar:hover .ticker-content{animation-play-state:paused}
+</style>
+</head>
+<body>
+<div class="ticker-bar" id="lt">
+<div class="glow"></div>
+
+<div class="live-badge">
+<div class="live-dot"></div>
+<div class="live-text">LIVE</div>
+</div>
+
+<div class="ticker-wrap">
+<div class="ticker-content" id="tickerContent">
+<!-- Firebase ਤੋਂ ਆਊਗਾ -->
+<div class="ticker-item pind">ਲੁਧਿਆਣਾ</div>
+<div class="ticker-divider"></div>
+<div class="ticker-item date">27 ਮਈ 2026</div>
+<div class="ticker-divider"></div>
+<div class="ticker-item inam1">ਪਹਿਲਾ ਇਨਾਮ 51,000</div>
+<div class="ticker-divider"></div>
+<div class="ticker-item inam2">ਦੂਜਾ ਇਨਾਮ 21,000</div>
+<div class="ticker-divider"></div>
+<div class="ticker-item inam3">ਤੀਜਾ ਇਨਾਮ 11,000</div>
+<div class="ticker-divider"></div>
+<div class="ticker-item pind">KABOOTERBAAZI CHAMPIONSHIP 2026</div>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBHs8tlw1POtkfyYb1HZ-dyI2hjpO1jVno",
+  authDomain: "kabootarbaazi-live.firebaseapp.com",
+  databaseURL: "https://kabootarbaazi-live-default-rtdb.firebaseio.com",
+  projectId: "kabootarbaazi-live",
+  storageBucket: "kabootarbaazi-live.firebasestorage.app",
+  messagingSenderId: "895808326131",
+  appId: "1:895808326131:web:29fab0f496d1019e4eaa86"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const ltRef = ref(db, 'kabooterbaazi/layer3');
+onValue(ltRef, (snapshot) => {
+  const data = snapshot.val();
+  if(data) updateTicker(data);
+});
+
+function updateTicker(p){
+  const pind = p.pind || 'ਲੁਧਿਆਣਾ';
+  const date = p.date || '27 ਮਈ 2026';
+  const inam1 = p.inam1 || '51,000';
+  const inam2 = p.inam2 || '21,000';
+  const inam3 = p.inam3 || '11,000';
+ 
+  // ਸਭ Ticker ਚ - Right to Left Scroll
+  document.getElementById('tickerContent').innerHTML = `
+    <div class="ticker-item pind">${pind}</div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item date">${date}</div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item inam1">ਪਹਿਲਾ ਇਨਾਮ ${inam1}</div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item inam2">ਦੂਜਾ ਇਨਾਮ ${inam2}</div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item inam3">ਤੀਜਾ ਇਨਾਮ ${inam3}</div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item pind">KABOOTERBAAZI CHAMPIONSHIP 2026</div>
+  `;
+
+  if(p.show == '0'){
+    document.getElementById('lt').style.display = 'none';
+  } else {
+    document.getElementById('lt').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
